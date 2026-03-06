@@ -1,73 +1,52 @@
-# React + TypeScript + Vite
+# Веб-приложение с таблицей и простой формой авторизации
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![](https://shields.io/badge/-HTML-orange) 
+![](https://shields.io/badge/-ReactJS-05D9FF)
+![](https://shields.io/badge/-TypeScript-2D79C7)
+![](https://shields.io/badge/-MobX-ea6618)
+![](https://shields.io/badge/-MaterialUI-0061c2)
 
-Currently, two official plugins are available:
+## Описание
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Веб-приложение для управления списком товаров. Приложение состоит из страницы авторизации и страницы просмотра товаров. Приложение получает данные с *backend-API*, отображает таблицу товаров и предоставляет инструменты для работы с ними: поиск, сортировку и добавление новых позиций. В качестве *backend-API* использовался сайт - [DummyJSON](https://dummyjson.com/)
 
-## React Compiler
+## Функциональность
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Приложение позволяет:
+- Выполнять авторизацию пользователя через форму входа
+- Проводить валидацию обязательных полей формы (логин и пароль)
+- Обрабатывать ошибки авторизации, возвращаемые *API* (выводятся с помощью библиотеки *react-toastify*)
+- Управлять сессией пользователя:
+- - При включённом чекбоксе "Запомнить данные" токен сохраняется в **localStorage**
+- - Без чекбокса токен сохраняется в **sessionStorage** 
+- Просматривать список товаров, полученный из публичного **DummyJSON API**
+- Отображать данные в таблице согласно красочному макету интерфейса
+- - Некоторые интересные особенности макета:
+- - - Используется 20 серых, 6 синих и 4 черных оттенка для визуального выделения элементов
+- - - Применяются 5 различных шрифтов
+- - - Используются 2 вида чекбокса
+- - - Реализованы 7 разных типов кнопок по стилю и отображению
+- Работать с таблицей товаров:
+- - сортировать товары по столбцам цена и рейтинг
+- Выполнять поиск товаров с использованием **API** (но фактически *API* это не позволяет делать и приходят те же самые данные)
+- Добавлять новые товары:
+- - при нажатии на кнопку "Добавить" открывается модальное окно с формой, содержащей 4 поля ввода: наименование, цена, вендор и артикул
+- Улучшать визуальное восприятие данных:
+- - Отображать прогресс-бар во время загрузки данных (эмулируется, так как API не возвращает статус загрузки)
+- - Подсвечивать рейтинг товара красным цветом, если его значение ниже **3**
 
-## Expanding the ESLint configuration
+<tr>
+    <hr>
+</tr>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Запуск приложения
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Для запуска приложения необходим:
+- `nodejs >=20.19.5` 
+- `npm >=10.8.2`
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+npm i
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
